@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Generator | Generate Your Next Secured Password</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div class="password-content-wrapper">
+      <button class="btn--theme btn" id="btn-theme">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+      <h2>Password Generator</h2>
+      <div class="password-input-box">
+        <input type="text" placeholder="PTx1f5DaFx" />
+        <button id="copy-password-btn" class="btn--copy">
+          <i class="fa-solid fa-copy"></i>
+        </button>
+      </div>
+
+      <form id="password-form" class="password-details">
+        <div id="password-length" class="password-detail">
+          <p>Character length <span id="password-length-value">10</span></p>
+          <input
+            type="range"
+            id="password-length-rand"
+            name="points"
+            min="0"
+            max="20"
+            value="10"
+          />
+          <p class="password-text--error hide">
+            Password cannot be less than 7 characters
+          </p>
+        </div>
+
+        <div id="password-uppercase" class="password-detail">
+          <label for="uppercase-checkbox">
+            <input type="checkbox" name="uppercase" id="uppercase-checkbox" />
+            include uppercase letters
+          </label>
+        </div>
+
+        <div id="password-lowercase" class="password-detail">
+          <label for="lowercase-checkbox">
+            <input type="checkbox" name="lowercase" id="lowercase-checkbox" />
+            include lowercase letters
+          </label>
+        </div>
+        <div id="password-numbers" class="password-detail">
+          <label for="numbers-checkbox">
+            <input type="checkbox" name="numbers" id="numbers-checkbox" />
+            include numbers
+          </label>
+        </div>
+
+        <div id="password-symbols" class="password-detail">
+          <label for="symbols-checkbox">
+            <input type="checkbox" name="symbols" id="symbols-checkbox" />
+            include symbols
+          </label>
+        </div>
+
+        <div id="password-strength" class="password-detail password-detail--bg">
+          <p class="password-detail-title">strength</p>
+          <div class="password-eval">
+            <p id="password-eval-title" class="password-eval-text">Medium</p>
+            <div class="password-eval-boxes">
+              <div class="password-eval-box"></div>
+              <div class="password-eval-box"></div>
+              <div class="password-eval-box"></div>
+              <div class="password-eval-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="password-error" class="password-detail password-detail--bg">
+          <p class="password-error-title">Password has the following errors</p>
+          <ul class="password-error-list">
+            <li>error one</li>
+            <li>error one</li>
+            <li>error one</li>
+          </ul>
+        </div>
+
+        <button class="btn--cta" type="submit">
+          Generate <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+    </div>
+  </body>
+</html>
