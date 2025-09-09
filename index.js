@@ -94,3 +94,16 @@ const characters = [
   "?",
   "/",
 ];
+
+// const rangeInput = document.querySelector('input[type="range"]');
+
+// rangeInput.addEventListener("input", (event) => {
+//   const value = event.target.value;
+//   const min = event.target.min || 0;
+//   const max = event.target.max || 20;
+//   const percentage = ((value - min) / (max - min)) * 100;
+//   event.target.style.setProperty("--progress", `${percentage}%`);
+// });
+
+// // Initialize the progress on page load
+// rangeInput.dispatchEvent(new Event("input"));
