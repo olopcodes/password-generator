@@ -90,6 +90,7 @@ h2 {
 
 .password-input {
   all: unset;
+  font-size: 24px;
 }
 
 ::placeholder {
