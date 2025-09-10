@@ -13,14 +13,19 @@
     />
     <link rel="stylesheet" href="index.css" />
   </head>
-  <body>
+  <body data-theme="dark">
     <div class="password-content-wrapper">
       <button class="btn--theme btn" id="btn-theme">
         <i class="fa-solid fa-sun"></i>
       </button>
       <h2>Password Generator</h2>
       <div class="password-input-box">
-        <input class="password-input" type="text" placeholder="PTx1f5DaFx" />
+        <input
+          id="input"
+          class="password-input"
+          type="text"
+          placeholder="PTx1f5DaFx"
+        />
         <button id="copy-password-btn" class="btn--copy">
           <i class="fa-solid fa-copy"></i>
         </button>
@@ -87,7 +92,10 @@
           </div>
         </div>
 
-        <div id="password-error" class="password-detail password-detail--bg">
+        <div
+          id="password-error"
+          class="password-detail password-detail--bg hide"
+        >
           <p class="password-error-title">Password has the following errors</p>
           <ul class="password-error-list">
             <li>error one</li>

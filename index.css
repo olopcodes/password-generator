@@ -89,15 +89,12 @@ h2 {
 }
 
 .password-input {
-  background-color: transparent;
-  border: 0;
-  outline: none;
-  font-size: 28px;
-  color: #f5f5f5;
+  all: unset;
 }
 
 ::placeholder {
   color: #f5f5f5;
+  background-color: transparent;
 }
 
 .btn--copy {
@@ -175,6 +172,7 @@ label.container {
   font-size: 14px;
   letter-spacing: 0.5px;
   color: #ec3f1d;
+  transition: transform 0.2s ease;
 }
 
 .password-error-title {
@@ -201,6 +199,10 @@ label.container {
 
 .btn--cta:hover {
   background-color: #04aa6d;
+}
+
+.hide {
+  display: none;
 }
 
 /* range styles ================================ */
@@ -304,4 +306,52 @@ input[type="range"]::-moz-range-progress {
   -webkit-transform: rotate(45deg);
   -ms-transform: rotate(45deg);
   transform: rotate(45deg);
+}
+
+/* light mode ======================================= */
+[data-theme="light"] {
+  background-color: #fff;
+}
+
+[data-theme="light"] .btn--theme {
+  background-color: #f4f4f4;
+  color: hsl(260, 4%, 16%);
+  border-color: #f4f4f4;
+}
+
+[data-theme="light"] .btn--theme:hover {
+  background-color: hsl(260, 4%, 16%);
+  color: #f4f4f4;
+}
+
+[data-theme="light"] .password-input-box,
+[data-theme="light"] .password-details,
+[data-theme="light"]::placeholder {
+  background-color: #f4f4f4;
+  color: hsl(260, 4%, 16%);
+}
+
+[data-theme="light"] .checkmark {
+  background-color: white;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .password-detail--bg {
+  background-color: white;
+}
+
+[data-theme="light"] .password-detail-title {
+  color: rgba(0, 0, 0, 0.215);
+}
+
+[data-theme="light"] .password-eval-text {
+  color: #a7a1ac;
+}
+
+[data-theme="light"] .password-eval-box {
+  border-color: hsl(260, 4%, 16%);
+}
+
+[data-theme="light"] .slider {
+  background-color: white;
 }
