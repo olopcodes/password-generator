@@ -38,9 +38,10 @@ html {
 }
 
 body {
+  padding: 32px 0;
   line-height: 1.3;
   background-color: #0f1108;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -107,17 +108,99 @@ h2 {
 
 .password-details {
   padding: 24px 16px;
-  border: 1px solid red;
   background-color: hsl(260, 4%, 16%);
   border-radius: 6px;
   color: #f5f5f5;
 }
 
+.password-detail {
+  margin-bottom: 24px;
+}
+
 .password-length-text {
-  font-size: 18px;
+  font-size: 16px;
   display: flex;
   justify-content: space-between;
   margin-bottom: 8px;
+}
+
+label.container {
+  font-size: 16px;
+  text-transform: capitalize;
+}
+
+.password-detail--bg {
+  background-color: #0f1108;
+  padding: 16px 12px;
+  border-radius: 4px;
+}
+
+#password-strength {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.password-detail-title {
+  color: #615d64;
+}
+
+.password-eval-text {
+  font-size: 20px;
+  margin-right: 8px;
+}
+
+.password-eval,
+.password-eval-boxes {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.password-eval-box {
+  border: 1.2px solid #f5f5f5;
+  height: 24px;
+  width: 9px;
+}
+
+.fill {
+  background-color: gold;
+  border-color: gold;
+}
+
+#password-error {
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: #ec3f1d;
+}
+
+.password-error-title {
+  margin-bottom: 12px;
+}
+
+.password-error-list {
+  padding-left: 24px;
+  text-transform: capitalize;
+}
+
+.password-error-list li {
+  margin-bottom: 6px;
+}
+
+.btn--cta {
+  width: 100%;
+  font-size: 18px;
+  padding: 12px;
+  border-radius: 4px;
+  background-color: #5ec52b;
+  color: #f5f5f5;
+}
+
+.btn--cta:hover {
+  background-color: #04aa6d;
 }
 
 /* range styles ================================ */
@@ -125,7 +208,7 @@ h2 {
 .slider {
   -webkit-appearance: none;
   width: 100%;
-  height: 8px;
+  height: 9px;
   background: #0f1108;
   /* outline: none; */
   opacity: 0.7;
@@ -140,8 +223,8 @@ input[type="range"]::-moz-range-progress {
 .slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 25px;
-  height: 25px;
+  width: 20px;
+  height: 20px;
   background: #5ec52b;
   cursor: pointer;
   border-radius: 50%;
@@ -183,19 +266,19 @@ input[type="range"]::-moz-range-progress {
   position: absolute;
   top: 0;
   left: 0;
-  height: 25px;
-  width: 25px;
-  background-color: #eee;
+  height: 18px;
+  width: 18px;
+  background-color: #f5f5f5;
 }
 
 /* On mouse-over, add a grey background color */
 .container:hover input ~ .checkmark {
-  background-color: #ccc;
+  background-color: #f5f5f5;
 }
 
 /* When the checkbox is checked, add a blue background */
 .container input:checked ~ .checkmark {
-  background-color: #2196f3;
+  background-color: #5ec52b;
 }
 
 /* Create the checkmark/indicator (hidden when not checked) */
@@ -212,10 +295,10 @@ input[type="range"]::-moz-range-progress {
 
 /* Style the checkmark/indicator */
 .container .checkmark:after {
-  left: 9px;
-  top: 5px;
-  width: 5px;
-  height: 10px;
+  left: 6px;
+  top: 3px;
+  width: 4px;
+  height: 8px;
   border: solid white;
   border-width: 0 3px 3px 0;
   -webkit-transform: rotate(45deg);
