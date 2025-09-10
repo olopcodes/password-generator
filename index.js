@@ -107,3 +107,31 @@ const characters = [
 
 // // Initialize the progress on page load
 // rangeInput.dispatchEvent(new Event("input"));
+
+const btnTheme = document.getElementById("btn-theme");
+const body = document.querySelector("body");
+
+// events =====================================
+btnTheme.addEventListener("click", (e) => {
+  if (body.dataset.theme === "light") {
+    body.dataset.theme = "dark";
+    saveTheme("dark");
+  } else if (body.dataset.theme === "dark") {
+    body.dataset.theme = "light";
+    saveTheme("light");
+  }
+});
+
+// functions ===================================
+function saveTheme(theme) {
+  localStorage.setItem("theme", theme);
+}
+
+function setTheme() {
+  const theme = localStorage.getItem("theme");
+  if (theme) {
+    body.dataset.theme = theme;
+  }
+}
+
+setTheme();
