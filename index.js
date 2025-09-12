@@ -110,6 +110,9 @@ const characters = [
 
 const btnTheme = document.getElementById("btn-theme");
 const body = document.querySelector("body");
+const submitButton = document.getElementById("submit-btn");
+const form = document.getElementById("password-form");
+const lengthText = document.getElementById("password-length-value");
 
 // events =====================================
 btnTheme.addEventListener("click", (e) => {
@@ -122,6 +125,18 @@ btnTheme.addEventListener("click", (e) => {
   }
 });
 
+// add submit to the form, not the button
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  // pass form data through constructor
+  const formData = new FormData(form);
+  // store entries with values in an array
+  const valuesArr = [...formData.entries()];
+  // create an object from array values
+  const dataObject = Object.fromEntries(valuesArr);
+  updateCharacterLength(dataObject);
+});
 // functions ===================================
 function saveTheme(theme) {
   localStorage.setItem("theme", theme);
@@ -134,4 +149,7 @@ function setTheme() {
   }
 }
 
+function updateCharacterLength(obj) {
+  lengthText.textContent = obj.length;
+}
 setTheme();
