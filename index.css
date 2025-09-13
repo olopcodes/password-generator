@@ -69,7 +69,7 @@ button {
 
 .password-content-wrapper {
   width: 93%;
-  max-width: 450px;
+  max-width: 475px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -228,7 +228,7 @@ input[type="range"]::-moz-range-progress {
   appearance: none;
   width: 20px;
   height: 20px;
-  background: #5ec52b;
+  background: #5fe41c;
   cursor: pointer;
   border-radius: 50%;
 }

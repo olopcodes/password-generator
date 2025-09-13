@@ -113,7 +113,7 @@ const body = document.querySelector("body");
 const submitButton = document.getElementById("submit-btn");
 const form = document.getElementById("password-form");
 const lengthText = document.getElementById("password-length-value");
-
+const lengthRangeInput = document.getElementById("password-length-range");
 // events =====================================
 btnTheme.addEventListener("click", (e) => {
   if (body.dataset.theme === "light") {
@@ -125,6 +125,10 @@ btnTheme.addEventListener("click", (e) => {
   }
 });
 
+lengthRangeInput.addEventListener("change", (e) => {
+  updateCharacterLength(lengthRangeInput.value);
+});
+
 // add submit to the form, not the button
 form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -132,10 +136,10 @@ form.addEventListener("submit", (e) => {
   // pass form data through constructor
   const formData = new FormData(form);
   // store entries with values in an array
-  const valuesArr = [...formData.entries()];
+  const formDataArr = [...formData.entries()];
   // create an object from array values
-  const dataObject = Object.fromEntries(valuesArr);
-  updateCharacterLength(dataObject);
+  const formDataObject = Object.fromEntries(formDataArr);
+  console.log(formDataObject);
 });
 // functions ===================================
 function saveTheme(theme) {
@@ -149,7 +153,7 @@ function setTheme() {
   }
 }
 
-function updateCharacterLength(obj) {
-  lengthText.textContent = obj.length;
+function updateCharacterLength(length) {
+  lengthText.textContent = length;
 }
 setTheme();
