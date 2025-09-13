@@ -139,7 +139,18 @@ form.addEventListener("submit", (e) => {
   const formDataArr = [...formData.entries()];
   // create an object from array values
   const formDataObject = Object.fromEntries(formDataArr);
-  console.log(formDataObject);
+  // get length of keys in formdataobject
+  const keysInFormDataObj = Object.keys(formDataObject).length;
+  if (+formDataObject.length === 7 && keysInFormDataObj === 1) {
+    console.log("error state");
+  } else {
+    //let filteredArr = getSpecialCharacters(characters);
+    // destructure values from object
+    // aside from length, "on" value means checkbox clicked
+    const { length, uppercase, lowercase, numbers, special } = formDataObject;
+    console.log(length, uppercase, lowercase, numbers, special);
+    console.log(formDataObject);
+  }
 });
 // functions ===================================
 function saveTheme(theme) {
@@ -155,5 +166,82 @@ function setTheme() {
 
 function updateCharacterLength(length) {
   lengthText.textContent = length;
+}
+
+// for include upper, lower, and symbols
+function getEverythingButNumbers(arr) {
+  return arr.filter((item) => typeof item !== "number");
+}
+
+// for include numbers ONLY
+function getNumbersOnly(arr) {
+  return arr.filter((item) => !isNaN(item));
+}
+
+// for include uppercase and lowercase letters ONLY
+function getLettersOnly(arr) {
+  // using regular expression to filter out numbers and symbols
+  return arr.filter((item) => /[a-zA-Z]/.test(item));
+}
+
+// for include lowercase ONLY
+function getLowercaseOnly(arr) {
+  return arr.filter((item) => /[a-z]/.test(item));
+}
+
+// for include uppercase only
+function getUppercaseOnly(arr) {
+  return arr.filter((item) => /[A-Z]/.test(item));
+}
+
+// for include numbers and symbols ONLY
+function getNumbersAndSymbols(arr) {
+  return arr.filter((item) => !/[a-zA-Z]/.test(item));
+}
+
+function getLowerCaseAndAll(arr) {
+  const lowerCase = getLowercaseOnly(arr);
+  const numsAndSymbols = getNumbersAndSymbols(arr);
+  return lowerCase.concat(numsAndSymbols);
+}
+
+function getUpperCaseAndAll(arr) {
+  const lowerCase = getLowercaseOnly(arr);
+  const numsAndSymbols = getNumbersAndSymbols(arr);
+  return lowerCase.concat(numsAndSymbols);
+}
+
+function getCaseAndAll(type, arr) {
+  const caseArr =
+    type === "lower" ? getLowercaseOnly(arr) : getUppercaseOnly(arr);
+  const mixedArr = getNumbersAndSymbols(arr);
+  return caseArr.concat(mixedArr);
+}
+
+function getCaseAndSpecial(type, arr) {
+  const special = getSpecialCharacters(arr);
+}
+
+function getSpecialCharacters(arr) {
+  return arr.filter((item) =>
+    /[`~!@#$%^&*()_|+\-=?;:'",.<>\{\}\[\]\\\/]/.test(item)
+  );
+}
+
+function getCaseArray(caseType, arr) {
+  const caseArr =
+    caseType === "lower" ? getLowercaseOnly(arr) : getUppercaseOnly(arr);
+  return caseArr;
+}
+
+function getFilterArray(caseType, hasNumbers, hasSpecial) {
+  if (caseType && hasNumbers && hasSpecial) {
+  } else if (caseType && hasSpecial) {
+  } else if (caseType && hasNumbers) {
+  } else if (hasNumbers && hasSpecial) {
+  } else if (hasNumbers) {
+  } else if (hasSpecial) {
+  } else if (caseType) {
+  }
 }
 setTheme();
