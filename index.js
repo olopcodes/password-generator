@@ -123,6 +123,7 @@ const modal = document.querySelector(".modal");
 const modalCopyText = document.querySelector(".modal-copy");
 const passwordErrorEl = document.getElementById("password-error");
 const passwordErrorMsg = document.querySelector(".password-error-message");
+
 // events =====================================
 btnTheme.addEventListener("click", (e) => {
   if (body.dataset.theme === "light") {
@@ -152,7 +153,7 @@ form.addEventListener("submit", (e) => {
   const keysInFormDataObj = Object.keys(formDataObject).length;
   if (
     keysInFormDataObj === 1 ||
-    (formDataObject.length <= 11 && keysInFormDataObj === 5)
+    (keysInFormDataObj >= 4 && formDataObject.length < 11)
   ) {
     handleErrorState(keysInFormDataObj === 1);
   } else {
@@ -169,7 +170,6 @@ form.addEventListener("submit", (e) => {
     );
 
     generatePassword(length, filteredArr);
-    console.log(passwordArr);
     renderPassword(passwordArr, passwordInput);
     renderPasswordEval(keysInFormDataObj, length);
   }
