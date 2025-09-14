@@ -114,6 +114,8 @@ const submitButton = document.getElementById("submit-btn");
 const form = document.getElementById("password-form");
 const lengthText = document.getElementById("password-length-value");
 const lengthRangeInput = document.getElementById("password-length-range");
+let password = [];
+
 // events =====================================
 btnTheme.addEventListener("click", (e) => {
   if (body.dataset.theme === "light") {
@@ -141,15 +143,22 @@ form.addEventListener("submit", (e) => {
   const formDataObject = Object.fromEntries(formDataArr);
   // get length of keys in formdataobject
   const keysInFormDataObj = Object.keys(formDataObject).length;
-  if (+formDataObject.length === 7 && keysInFormDataObj === 1) {
+  if (keysInFormDataObj === 1) {
     console.log("error state");
   } else {
-    //let filteredArr = getSpecialCharacters(characters);
     // destructure values from object
     // aside from length, "on" value means checkbox clicked
     const { length, uppercase, lowercase, numbers, special } = formDataObject;
     console.log(length, uppercase, lowercase, numbers, special);
     console.log(formDataObject);
+
+    let filteredArr = getFilteredArray(
+      [uppercase, lowercase],
+      numbers,
+      special,
+      characters
+    );
+    console.log(filteredArr);
   }
 });
 // functions ===================================
@@ -234,14 +243,66 @@ function getCaseArray(caseType, arr) {
   return caseArr;
 }
 
-function getFilterArray(caseType, hasNumbers, hasSpecial) {
-  if (caseType && hasNumbers && hasSpecial) {
-  } else if (caseType && hasSpecial) {
-  } else if (caseType && hasNumbers) {
-  } else if (hasNumbers && hasSpecial) {
-  } else if (hasNumbers) {
-  } else if (hasSpecial) {
-  } else if (caseType) {
+function getFilteredArray(arr, hasNumbers, hasSpecial, arrDefault) {
+  // all checked
+  if (arr[0] && arr[1] && hasNumbers && hasSpecial) {
+    return arr;
+  }
+  // cases and numbers checked
+  else if (arr[0] && arr[1] && hasNumbers && !hasSpecial) {
+    const allLettersArr = getLettersOnly(arrDefault);
+    const numbersArr = getNumbersOnly(arrDefault);
+    return allLettersArr.concat(numbersArr);
+  }
+  // cases on special characters checked
+  else if (arr[0] && arr[1] && !hasNumbers && hasSpecial) {
+    const lettersArr = getLettersOnly(characters);
+    const specialArr = getSpecialCharacters(characters);
+    return lettersArr.concat(specialArr);
+  }
+  // only letters checked
+  else if (arr[0] && arr[1] && !hasNumbers && !hasSpecial) {
+    return getLettersOnly(arrDefault);
+  }
+  // only uppercase checked
+  else if (arr[0] && !arr[1] && !hasNumbers && !hasSpecial) {
+    return getCaseArray("upper", characters);
+  }
+
+  // only lowercase checked
+  else if (!arr[0] && arr[1] && !hasNumbers && !hasSpecial) {
+    return getCaseArray("lower", characters);
+  }
+  // uppercase and numbers checked
+  else if (arr[0] && !arr[1] && hasNumbers && !hasSpecial) {
+    return getCaseArray("upper", characters).concat(getNumbersOnly(characters));
+  }
+
+  // uppercase and special checked
+  else if (arr[0] && !arr[1] && !hasNumbers && hasSpecial) {
+    return getCaseArray("upper", characters).concat(
+      getSpecialCharacters(characters)
+    );
+  }
+  // lowercase and numbers checked
+  else if (!arr[0] && arr[1] && hasNumbers && !hasSpecial) {
+    return getCaseArray("lower", characters).concat(getNumbersOnly(characters));
+  }
+
+  // lowercase and special checked
+  else if (!arr[0] && arr[1] && !hasNumbers && hasSpecial) {
+    return getCaseArray("lower", characters).concat(
+      getSpecialCharacters(characters)
+    );
+  }
+
+  // only numbers
+  else if (!arr[0] && !arr[1] && hasNumbers && !hasSpecial) {
+    return getNumbersOnly(characters);
+  }
+  // only special characters
+  else if (!arr[0] && !arr[1] && !hasNumbers && hasSpecial) {
+    return getSpecialCharacters(characters);
   }
 }
 setTheme();
