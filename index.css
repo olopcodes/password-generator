@@ -69,7 +69,7 @@ button {
 
 .password-content-wrapper {
   width: 93%;
-  max-width: 450px;
+  max-width: 475px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -89,8 +89,11 @@ h2 {
 }
 
 .password-input {
+  width: 90% !important;
   all: unset;
-  font-size: 24px;
+  font-size: 18.75px;
+  color: #f5f5f5;
+  letter-spacing: 1px;
 }
 
 ::placeholder {
@@ -192,7 +195,7 @@ label.container {
 .btn--cta {
   width: 100%;
   font-size: 18px;
-  padding: 12px;
+  padding: 18px;
   border-radius: 4px;
   background-color: #5ec52b;
   color: #f5f5f5;
@@ -204,6 +207,40 @@ label.container {
 
 .hide {
   display: none;
+}
+
+.modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  padding: 40px 20px;
+  background-color: #0f1108;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  transition: transform 0.2s ease;
+  transform: translateY(-100%);
+}
+
+.modal-copy {
+  color: #f5f5f5;
+  background-color: #5ec52b59;
+  padding: 12px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.modal-title {
+  color: #5ec52b;
+  text-align: center;
+}
+
+.modal--show {
+  transform: translateY(0) !important;
 }
 
 /* range styles ================================ */
@@ -228,7 +265,7 @@ input[type="range"]::-moz-range-progress {
   appearance: none;
   width: 20px;
   height: 20px;
-  background: #5ec52b;
+  background: #5fe41c;
   cursor: pointer;
   border-radius: 50%;
 }
@@ -298,10 +335,10 @@ input[type="range"]::-moz-range-progress {
 
 /* Style the checkmark/indicator */
 .container .checkmark:after {
-  left: 6px;
-  top: 3px;
+  left: 4.5px;
+  top: 1.5px;
   width: 4px;
-  height: 8px;
+  height: 8.5px;
   border: solid white;
   border-width: 0 3px 3px 0;
   -webkit-transform: rotate(45deg);
@@ -310,7 +347,8 @@ input[type="range"]::-moz-range-progress {
 }
 
 /* light mode ======================================= */
-[data-theme="light"] {
+[data-theme="light"],
+[data-theme="light"] .modal {
   background-color: #fff;
 }
 
@@ -355,4 +393,9 @@ input[type="range"]::-moz-range-progress {
 
 [data-theme="light"] .slider {
   background-color: white;
+}
+
+[data-theme="light"] .password-input,
+[data-theme="light"] .modal-copy {
+  color: #0f1108;
 }
