@@ -114,7 +114,13 @@ const submitButton = document.getElementById("submit-btn");
 const form = document.getElementById("password-form");
 const lengthText = document.getElementById("password-length-value");
 const lengthRangeInput = document.getElementById("password-length-range");
-let password = [];
+let passwordArr = [];
+const passwordInput = document.getElementById("input");
+const passwordEvalBoxes = document.querySelectorAll(".password-eval-box");
+const passwordEvalTitle = document.getElementById("password-eval-title");
+const copyButton = document.getElementById("copy-password-btn");
+const modal = document.querySelector(".modal");
+const modalCopyText = document.querySelector(".modal-copy");
 
 // events =====================================
 btnTheme.addEventListener("click", (e) => {
@@ -143,14 +149,15 @@ form.addEventListener("submit", (e) => {
   const formDataObject = Object.fromEntries(formDataArr);
   // get length of keys in formdataobject
   const keysInFormDataObj = Object.keys(formDataObject).length;
-  if (keysInFormDataObj === 1) {
+  if (
+    keysInFormDataObj === 1 ||
+    (formDataObject.length <= 11 && keysInFormDataObj === 5)
+  ) {
     console.log("error state");
   } else {
     // destructure values from object
     // aside from length, "on" value means checkbox clicked
     const { length, uppercase, lowercase, numbers, special } = formDataObject;
-    console.log(length, uppercase, lowercase, numbers, special);
-    console.log(formDataObject);
 
     let filteredArr = getFilteredArray(
       [uppercase, lowercase],
@@ -158,9 +165,18 @@ form.addEventListener("submit", (e) => {
       special,
       characters
     );
-    console.log(filteredArr);
+
+    generatePassword(length, filteredArr);
+    console.log(passwordArr);
+    renderPassword(passwordArr, passwordInput);
+    renderPasswordEval(keysInFormDataObj, length);
   }
 });
+
+copyButton.addEventListener("click", (e) => {
+  if (passwordInput.value) copyPassword();
+});
+
 // functions ===================================
 function saveTheme(theme) {
   localStorage.setItem("theme", theme);
@@ -291,10 +307,63 @@ function getFilteredArray(arr, hasNumbers, hasSpecial, arrDefault) {
 
   // lowercase, numbers, and specials checked
   else if (!arr[0] && arr[1] && hasNumbers && hasSpecial) {
-    return getCaseArray("loweer", arrDefault).concat(
+    return getCaseArray("lower", arrDefault).concat(
       getNumbersAndSpecials(arrDefault)
     );
   }
+
+  // numbers and special checked
+  else if (!arr[0] && !arr[1] && hasNumbers && hasSpecial) {
+    return getNumbersAndSpecials(arrDefault);
+  }
+}
+
+function generatePassword(passwordLength, arr) {
+  passwordArr = [];
+  for (let i = 0; i < passwordLength; i++) {
+    const index = Math.floor(Math.random() * arr.length);
+    passwordArr[i] = arr[index];
+  }
+}
+
+function checkPasswordStrength(keysInObj, length) {
+  if (keysInObj === 2 || (keysInObj === 3 && length < 12)) {
+    return "weak";
+  } else if (keysInObj <= 5 && length < 16) {
+    return "medium";
+  } else {
+    return "strong";
+  }
+}
+
+function renderPassword(arr, el) {
+  el.value = arr.join("");
+}
+
+function renderPasswordEval(keys, length) {
+  // clear boxes before
+  passwordEvalBoxes.forEach((box) => box.classList.remove("fill"));
+
+  const strength = checkPasswordStrength(keys, length);
+
+  if (strength === "weak") {
+    passwordEvalBoxes[0].classList.add("fill");
+  } else if (strength === "medium") {
+    passwordEvalBoxes[0].classList.add("fill");
+    passwordEvalBoxes[1].classList.add("fill");
+  } else {
+    passwordEvalBoxes.forEach((box) => box.classList.add("fill"));
+  }
+  console.log(strength);
+  passwordEvalTitle.textContent = strength;
+}
+
+function copyPassword() {
+  // Copy the text inside the text field
+  navigator.clipboard.writeText(passwordInput.value);
+  modal.classList.add("modal--show");
+  setTimeout(() => modal.classList.remove("modal--show"), 750);
+  modalCopyText.textContent = passwordInput.value;
 }
 
 setTheme();
