@@ -204,31 +204,8 @@ function getUppercaseOnly(arr) {
 }
 
 // for include numbers and symbols ONLY
-function getNumbersAndSymbols(arr) {
+function getNumbersAndSpecials(arr) {
   return arr.filter((item) => !/[a-zA-Z]/.test(item));
-}
-
-function getLowerCaseAndAll(arr) {
-  const lowerCase = getLowercaseOnly(arr);
-  const numsAndSymbols = getNumbersAndSymbols(arr);
-  return lowerCase.concat(numsAndSymbols);
-}
-
-function getUpperCaseAndAll(arr) {
-  const lowerCase = getLowercaseOnly(arr);
-  const numsAndSymbols = getNumbersAndSymbols(arr);
-  return lowerCase.concat(numsAndSymbols);
-}
-
-function getCaseAndAll(type, arr) {
-  const caseArr =
-    type === "lower" ? getLowercaseOnly(arr) : getUppercaseOnly(arr);
-  const mixedArr = getNumbersAndSymbols(arr);
-  return caseArr.concat(mixedArr);
-}
-
-function getCaseAndSpecial(type, arr) {
-  const special = getSpecialCharacters(arr);
 }
 
 function getSpecialCharacters(arr) {
@@ -304,5 +281,20 @@ function getFilteredArray(arr, hasNumbers, hasSpecial, arrDefault) {
   else if (!arr[0] && !arr[1] && !hasNumbers && hasSpecial) {
     return getSpecialCharacters(characters);
   }
+
+  // uppercase, numbers, and specials checked
+  else if (arr[0] && !arr[1] && hasNumbers && hasSpecial) {
+    return getCaseArray("upper", arrDefault).concat(
+      getNumbersAndSpecials(arrDefault)
+    );
+  }
+
+  // lowercase, numbers, and specials checked
+  else if (!arr[0] && arr[1] && hasNumbers && hasSpecial) {
+    return getCaseArray("loweer", arrDefault).concat(
+      getNumbersAndSpecials(arrDefault)
+    );
+  }
 }
+
 setTheme();
