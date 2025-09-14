@@ -246,7 +246,7 @@ function getCaseArray(caseType, arr) {
 function getFilteredArray(arr, hasNumbers, hasSpecial, arrDefault) {
   // all checked
   if (arr[0] && arr[1] && hasNumbers && hasSpecial) {
-    return arr;
+    return arrDefault;
   }
   // cases and numbers checked
   else if (arr[0] && arr[1] && hasNumbers && !hasSpecial) {
