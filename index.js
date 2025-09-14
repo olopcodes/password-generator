@@ -121,7 +121,8 @@ const passwordEvalTitle = document.getElementById("password-eval-title");
 const copyButton = document.getElementById("copy-password-btn");
 const modal = document.querySelector(".modal");
 const modalCopyText = document.querySelector(".modal-copy");
-
+const passwordErrorEl = document.getElementById("password-error");
+const passwordErrorMsg = document.querySelector(".password-error-message");
 // events =====================================
 btnTheme.addEventListener("click", (e) => {
   if (body.dataset.theme === "light") {
@@ -153,8 +154,9 @@ form.addEventListener("submit", (e) => {
     keysInFormDataObj === 1 ||
     (formDataObject.length <= 11 && keysInFormDataObj === 5)
   ) {
-    console.log("error state");
+    handleErrorState(keysInFormDataObj === 1);
   } else {
+    passwordErrorEl.classList.add("hide");
     // destructure values from object
     // aside from length, "on" value means checkbox clicked
     const { length, uppercase, lowercase, numbers, special } = formDataObject;
@@ -364,6 +366,15 @@ function copyPassword() {
   modal.classList.add("modal--show");
   setTimeout(() => modal.classList.remove("modal--show"), 750);
   modalCopyText.textContent = passwordInput.value;
+}
+
+function handleErrorState(err) {
+  passwordErrorEl.classList.remove("hide");
+  if (err) {
+    passwordErrorMsg.textContent = "You have to check at least one box";
+  } else {
+    passwordErrorMsg.textContent = "Length of password must be at least 12";
+  }
 }
 
 setTheme();

@@ -180,12 +180,13 @@ label.container {
 }
 
 .password-error-title {
+  font-weight: bold;
+  font-size: 16px;
   margin-bottom: 12px;
 }
 
-.password-error-list {
-  padding-left: 24px;
-  text-transform: capitalize;
+.password-error-message {
+  font-style: italic;
 }
 
 .password-error-list li {
